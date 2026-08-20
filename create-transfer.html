@@ -32,8 +32,9 @@
 
     <header class="bg-white shadow-sm flex items-center justify-between px-6 py-3 sticky top-0 z-40">
         <div class="flex items-center space-x-4">
-            <h1 class="text-xl font-bold text-gray-700">নতুন স্টক ট্রান্সফার</h1>
-            <span id="network-status" class="text-xs font-bold px-2 py-1 rounded bg-green-100 text-green-700 transition-all"><i class="fa-solid fa-wifi"></i> অনলাইন</span>
+            <a href="index.html" class="text-gray-500 hover:text-blue-600 mr-2 text-xl" title="ড্যাশবোর্ডে ফিরে যান"><i class="fa-solid fa-home"></i></a>
+            <h1 class="text-xl font-bold text-gray-700">নতুন স্টক ট্রান্সফার / ডেসপ্যাচ</h1>
+            <span id="network-status" class="text-xs font-bold px-2 py-1 rounded transition-all"></span>
         </div>
         <div class="flex items-center space-x-3 text-sm">
             <a href="dispatch-history.html" class="bg-indigo-100 text-indigo-700 font-semibold px-4 py-1.5 rounded-full hover:bg-indigo-200 transition">
@@ -81,8 +82,6 @@
                     <button id="btn-barcode" class="tab-btn active px-4 py-3 flex-1 text-center hover:bg-gray-100 transition" onclick="switchTab('tab-barcode', 'btn-barcode')"><i class="fa-solid fa-barcode mr-1"></i> বারকোড</button>
                     <button id="btn-manual" class="tab-btn px-4 py-3 flex-1 text-center hover:bg-gray-100 transition" onclick="switchTab('tab-manual', 'btn-manual')"><i class="fa-solid fa-keyboard mr-1"></i> ম্যানুয়াল</button>
                     <button id="btn-upload" class="tab-btn px-4 py-3 flex-1 text-center hover:bg-gray-100 transition" onclick="switchTab('tab-upload', 'btn-upload')"><i class="fa-solid fa-file-pdf mr-1"></i> PDF/CSV</button>
-                    <button id="btn-auto" class="tab-btn px-4 py-3 flex-1 text-center hover:bg-gray-100 transition" onclick="switchTab('tab-auto', 'btn-auto')"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> অটো</button>
-                    <button id="btn-fullstock" class="tab-btn px-4 py-3 flex-1 text-center hover:bg-gray-100 transition" onclick="switchTab('tab-fullstock', 'btn-fullstock')"><i class="fa-solid fa-boxes-stacked mr-1"></i> ফুল স্টক</button>
                 </div>
                 
                 <div class="p-6 flex-1 bg-white flex flex-col justify-center min-h-[250px] rounded-b-lg">
@@ -113,18 +112,6 @@
                             <i class="fa-solid fa-cloud-arrow-up text-4xl text-blue-500 mb-3"></i>
                             <h4 class="font-bold text-gray-700 mb-1" id="upload-text">PDF / CSV আপলোড</h4>
                         </div>
-                    </div>
-
-                    <div id="tab-auto" class="tab-content hide-tab flex flex-col items-center text-center w-full fade-in">
-                        <i class="fa-solid fa-robot text-4xl text-indigo-400 mb-3"></i>
-                        <h3 class="font-bold text-gray-700 mb-2">স্মার্ট অটো ফিলাপ</h3>
-                        <button onclick="addDummyData('auto')" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg font-semibold">জেনারেট করুন</button>
-                    </div>
-
-                    <div id="tab-fullstock" class="tab-content hide-tab flex flex-col items-center text-center w-full fade-in">
-                        <i class="fa-solid fa-boxes-stacked text-4xl text-orange-400 mb-3"></i>
-                        <h3 class="font-bold text-gray-700 mb-2">ফুল স্টক ট্রান্সফার</h3>
-                        <button onclick="addDummyData('full')" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-2 rounded-lg font-semibold">সব লোড করুন</button>
                     </div>
 
                 </div>
@@ -278,25 +265,10 @@
         </div>
     </div>
 
+    <!-- ৩. ফিক্সড: সেন্ট্রাল ডাটাবেস স্ক্রিপ্ট কানেক্ট করা হলো -->
+    <script src="js/database.js"></script>
+
     <script>
-        const db = new Dexie("SmartERP_OfflineDB");
-        db.version(1).stores({ challans: 'challanNo, challanDate, shopName, postedBy, status, timestamp' });
-
-        window.addEventListener('online', updateNetworkStatus);
-        window.addEventListener('offline', updateNetworkStatus);
-
-        function updateNetworkStatus() {
-            const badge = document.getElementById('network-status');
-            if(navigator.onLine) {
-                badge.className = "text-xs font-bold px-2 py-1 rounded bg-green-100 text-green-700 transition-all";
-                badge.innerHTML = '<i class="fa-solid fa-wifi"></i> অনলাইন';
-            } else {
-                badge.className = "text-xs font-bold px-2 py-1 rounded bg-red-100 text-red-700 transition-all";
-                badge.innerHTML = '<i class="fa-solid fa-wifi-slash"></i> অফলাইন';
-            }
-        }
-        updateNetworkStatus();
-
         let cartItems = [];
         let pdfTempData = null;
 
@@ -344,8 +316,8 @@
                     `;
                 });
             }
-            document.getElementById('total-staged-qty').innerText = `${totalQty} পিস`;
-            document.getElementById('item-count').innerText = `${cartItems.length} টি আইটেম`;
+            document.getElementById('total-staged-qty').innerText = `${totalQty} pices`;
+            document.getElementById('item-count').innerText = `${cartItems.length} items`;
         }
 
         function changeQty(index, newQty) { cartItems[index].qty = parseInt(newQty) || 1; updateCartUI(); }
@@ -356,7 +328,7 @@
             if (e.key === 'Enter') {
                 let code = e.target.value.trim();
                 if(code) {
-                    cartItems.push({ barcode: code, itemCode: code, productName: "TEST SHIRT", size: "L", mrp: 1699, qty: 1, deliveryVal: 1699 });
+                    cartItems.push({ barcode: code, itemCode: code, productName: "TEST PRODUCT", size: "L", mrp: 1699, qty: 1, deliveryVal: 1699 });
                     updateCartUI();
                     e.target.value = '';
                 }
@@ -372,11 +344,6 @@
                 document.getElementById('manual-search').value = '';
                 document.getElementById('manual-qty').value = '1';
             }
-        }
-
-        function addDummyData(type) {
-            cartItems.push({ barcode: "A046213", itemCode: "06-PP454", productName: "MENS CASUAL SHIRT", size: "L", mrp: 1699, qty: 1, deliveryVal: 1699 });
-            updateCartUI();
         }
 
         function formatHTMLDate(dateStr) {
