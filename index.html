@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Plus Point ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen font-sans">
+
+    <!-- Top Navbar -->
+    <header class="bg-blue-800 text-white shadow-md px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <i class="fa-solid fa-layer-group text-2xl"></i>
+            <h1 class="text-2xl font-bold tracking-wider">PLUS POINT ERP</h1>
+        </div>
+        <div class="flex items-center gap-4">
+            <span id="network-status"></span>
+            <div class="bg-blue-700 px-3 py-1 rounded-full text-sm font-semibold">
+                <i class="fa-solid fa-user-tie mr-1"></i> Admin
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-8">
+        <h2 class="text-2xl font-bold text-gray-700 mb-6">সফটওয়্যার মডিউল সমূহ</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- Dispatch Module -->
+            <a href="create-transfer.html" class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-lg hover:border-blue-500 transition group block">
+                <div class="bg-blue-100 text-blue-600 w-14 h-14 rounded-lg flex items-center justify-center text-2xl mb-4 group-hover:bg-blue-600 group-hover:text-white transition">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-800 mb-1">স্টক ডেসপ্যাচ (Transfer)</h3>
+                <p class="text-sm text-gray-500">গুদাম থেকে ব্রাঞ্চে পণ্য পাঠানো এবং চালান তৈরি</p>
+            </a>
+
+            <!-- Branch Receive Module -->
+            <a href="branch-receive.html" class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-lg hover:green-blue-500 transition group block">
+                <div class="bg-green-100 text-green-600 w-14 h-14 rounded-lg flex items-center justify-center text-2xl mb-4 group-hover:bg-green-600 group-hover:text-white transition">
+                    <i class="fa-solid fa-boxes-packing"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-800 mb-1">পণ্য রিসিভ (GRN)</h3>
+                <p class="text-sm text-gray-500">ব্রাঞ্চে পণ্য গ্রহণ এবং স্টকে যুক্ত করা</p>
+            </a>
+
+            <!-- Inventory Module -->
+            <a href="inventory.html" class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-lg hover:purple-blue-500 transition group block">
+                <div class="bg-purple-100 text-purple-600 w-14 h-14 rounded-lg flex items-center justify-center text-2xl mb-4 group-hover:bg-purple-600 group-hover:text-white transition">
+                    <i class="fa-solid fa-warehouse"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-800 mb-1">মেইন ইনভেন্টরি</h3>
+                <p class="text-sm text-gray-500">সকল পণ্যের বর্তমান স্টক, রেট এবং রিপোর্ট</p>
+            </a>
+
+            <!-- Dispatch History -->
+            <a href="dispatch-history.html" class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-lg hover:orange-blue-500 transition group block">
+                <div class="bg-orange-100 text-orange-600 w-14 h-14 rounded-lg flex items-center justify-center text-2xl mb-4 group-hover:bg-orange-600 group-hover:text-white transition">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <h3 class="text-lg font-bold text-gray-800 mb-1">ডেসপ্যাচ হিস্ট্রি</h3>
+                <p class="text-sm text-gray-500">অফলাইন সিঙ্ক এবং পূর্বের পাঠানো চালানের রেকর্ড</p>
+            </a>
+
+        </div>
+    </main>
+
+    <script src="js/database.js"></script>
+</body>
+</html>
