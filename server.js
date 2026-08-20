@@ -8,9 +8,8 @@ const app = express();
 app.use(cors());
 app.use(express.static(__dirname));
 
-// এখন লিংকে ঢুকলেই সরাসরি ড্যাশবোর্ড (index.html) ওপেন হবে
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'index.html'));
+    res.sendFile(path.join(__dirname, 'create-transfer.html'));
 });
 
 const upload = multer({ storage: multer.memoryStorage() });
@@ -37,20 +36,24 @@ app.post('/api/upload-pdf', upload.single('challanFile'), (req, res) => {
             const warehouseMatch = text.match(/WareHouse ID:\s*(.+)/i);
             const addressMatch = text.match(/DELIVERY ADDRESS:\s*(.+)/i);
             
-            // 🔥 ১০০% নিখুঁত Posted By Extraction Logic 🔥
+            // 🔥 Fail-Safe Posted By Logic 🔥
             let postedByStr = 'System';
             const linesArr = text.split('\n').map(l => l.trim()).filter(Boolean);
             const pbIndex = linesArr.findIndex(l => l.includes('(Posted By)'));
             
-            if (pbIndex !== -1) {
-                // (Posted By) এর উপরের লাইনগুলো চেক করবে
-                const ignoreList = ['TOTAL', 'GRAND', 'VAL', 'QTY', 'PAGE', 'JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC', 'POINT', 'PLUS', 'STORE', 'DELIVERY', 'CHALLAN'];
-                
-                for (let i = pbIndex - 1; i >= Math.max(0, pbIndex - 10); i--) {
-                    let word = linesArr[i].replace(/[^a-zA-Z]/g, ''); // শুধু ইংরেজি অক্ষর
-                    if (word.length >= 3 && !ignoreList.includes(word.toUpperCase())) {
-                        postedByStr = linesArr[i].replace(/[^a-zA-Z]/g, ''); // আসল নামটি বসানো
-                        break;
+            if (pbIndex > 0) {
+                // উপরের সর্বোচ্চ ৩ লাইন চেক করবো
+                for(let i = pbIndex - 1; i >= Math.max(0, pbIndex - 3); i--) {
+                    let line = linesArr[i];
+                    let words = line.split(/\s+/);
+                    // যদি লাইনে ১ বা ২ টা শব্দ থাকে এবং খুব বড় না হয় (যাতে ফুটারের জঞ্জাল না আসে)
+                    if(words.length <= 2 && line.length < 20) {
+                        let cleanWord = line.replace(/[^a-zA-Z]/g, '');
+                        // ইগনোর লিস্ট
+                        if(cleanWord.length > 2 && !/TOTAL|GRAND|PAGE|DATE|TIME|SYSTEM|PRINT|LTD|AUG|SEP|OCT|NOV|DEC|JAN|FEB|MAR|APR|MAY|JUN|JUL/i.test(cleanWord)) {
+                            postedByStr = cleanWord;
+                            break;
+                        }
                     }
                 }
             }
@@ -107,7 +110,7 @@ app.post('/api/upload-pdf', upload.single('challanFile'), (req, res) => {
                         while(parts.length > 0 && (/^\d+$/.test(parts[0]) || parts[0] === itemCode)) {
                             parts.shift();
                         }
-                        productName = parts.join(' ').trim() || "MENS CASUAL SHIRT (F)";
+                        productName = parts.join(' ').trim() || "Product";
                     } else {
                         itemCode = barcode;
                         productName = "Product";
